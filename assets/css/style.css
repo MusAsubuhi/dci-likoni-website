@@ -1,0 +1,786 @@
+/* ==========================================================================
+   DELIVERANCE CHURCH INTERNATIONAL – LIKONI ASSEMBLY
+   style.css — Phase 1 static site
+   Sections follow the order fixed in the project brief.
+   ========================================================================== */
+
+/* 1. CSS CUSTOM PROPERTIES
+   ========================================================================== */
+:root {
+  --navy: #1B2A6B;
+  --navy-deep: #131f52;
+  --copper: #C4955A;
+  --cream: #FAF6F0;
+  --sand: #E8D9C0;
+  --white: #FFFFFF;
+  --charcoal: #2C2C2C;
+  --soft-gold: #D4A853;
+
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.5rem;
+  --space-xl: 4rem;
+  --space-2xl: 6rem;
+  --space-3xl: 8rem;
+
+  --container-max: 1200px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 2. RESET & BASE STYLES
+   ========================================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+body, h1, h2, h3, h4, p, figure { margin: 0; }
+body {
+  font-family: var(--font-body);
+  color: var(--charcoal);
+  background: var(--cream);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; }
+ul { list-style: none; margin: 0; padding: 0; }
+input, textarea, select { font-family: inherit; font-size: 1rem; }
+:focus-visible {
+  outline: 2px solid var(--copper);
+  outline-offset: 3px;
+}
+
+/* 3. TYPOGRAPHY SCALE
+   ========================================================================== */
+h1, h2, h3, h4 { font-family: var(--font-display); color: var(--navy); font-weight: 600; line-height: 1.15; }
+h1 { font-size: 2.5rem; }
+h2 { font-size: 2rem; }
+h3 { font-size: 1.5rem; }
+h4 { font-size: 1.15rem; }
+p { font-size: 1.05rem; }
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--copper);
+  margin-bottom: var(--space-sm);
+}
+.eyebrow--on-dark { color: var(--soft-gold); }
+.font-italic { font-style: italic; }
+.text-white { color: var(--white); }
+.text-white h1, .text-white h2, .text-white h3 { color: var(--white); }
+.lede { font-size: 1.2rem; line-height: 1.65; }
+.body-copy p + p { margin-top: 1.1em; }
+
+/* 4. LAYOUT UTILITIES & GRID
+   ========================================================================== */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--space-md);
+}
+.section { padding-block: var(--space-2xl); }
+.section--tight { padding-block: var(--space-xl); }
+.section--cream { background: var(--cream); }
+.section--sand { background: var(--sand); }
+.section--navy { background: var(--navy); }
+.section--copper { background: var(--copper); }
+
+.split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-xl);
+  align-items: center;
+}
+.split > * { min-width: 0; }
+.split--reverse .split__media { order: -1; }
+
+.grid { display: grid; gap: var(--space-lg); }
+.grid--3 { grid-template-columns: 1fr; }
+.grid--2 { grid-template-columns: 1fr; }
+
+.center-col { max-width: 720px; margin-inline: auto; text-align: center; }
+
+.divider {
+  width: 60px;
+  height: 2px;
+  background: var(--copper);
+  border: none;
+  margin: var(--space-md) 0;
+}
+.divider--center { margin-inline: auto; }
+
+/* 5. NAVBAR — DESKTOP
+   ========================================================================== */
+.navbar {
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  z-index: 500;
+  background: var(--navy);
+  transition: background 0.3s var(--ease), backdrop-filter 0.3s var(--ease);
+}
+.navbar.is-scrolled {
+  background: rgba(27, 42, 107, 0.86);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.navbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 0.7rem;
+  gap: var(--space-md);
+}
+.brand { display: flex; align-items: center; gap: 0.65rem; }
+.brand__mark { flex-shrink: 0; }
+.brand__wordmark { display: flex; flex-direction: column; line-height: 1.15; }
+.brand__name {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.78rem;
+  color: var(--white);
+  letter-spacing: 0.01em;
+  max-width: 190px;
+}
+.brand__tagline {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.85rem;
+  color: var(--copper);
+}
+.navbar__links {
+  display: none;
+  align-items: center;
+  gap: var(--space-lg);
+}
+.navbar__links a {
+  color: var(--white);
+  font-weight: 500;
+  font-size: 0.95rem;
+  position: relative;
+  padding-block: 0.25rem;
+}
+.navbar__links a::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 100%;
+  bottom: 0;
+  height: 2px;
+  background: var(--copper);
+  transition: right 0.25s var(--ease);
+}
+.navbar__links a:hover::after,
+.navbar__links a[aria-current="page"]::after { right: 0; }
+.navbar__links a[aria-current="page"] { color: var(--soft-gold); }
+.navbar__cta {
+  display: none;
+}
+.btn-cta-nav {
+  background: var(--copper);
+  color: var(--white);
+  padding: 0.6rem 1.3rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  transition: background 0.2s var(--ease);
+}
+.btn-cta-nav:hover { background: var(--soft-gold); }
+
+/* 6. NAVBAR — MOBILE & HAMBURGER
+   ========================================================================== */
+.hamburger {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  z-index: 600;
+  position: relative;
+}
+.hamburger span {
+  display: block;
+  width: 26px;
+  height: 2px;
+  background: var(--white);
+  transition: transform 0.3s var(--ease), opacity 0.3s var(--ease);
+}
+.hamburger[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.hamburger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+.mobile-nav {
+  position: fixed;
+  inset: 0;
+  background: var(--navy-deep);
+  z-index: 550;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+  transform: translateY(-100%);
+  opacity: 0;
+  transition: transform 0.35s var(--ease), opacity 0.3s var(--ease);
+}
+.mobile-nav.is-open { transform: translateY(0); opacity: 1; }
+.mobile-nav a {
+  color: var(--white);
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  padding: 0.4rem 0;
+}
+.mobile-nav a[aria-current="page"] { color: var(--soft-gold); }
+.mobile-nav .btn-cta-nav { margin-top: var(--space-sm); font-family: var(--font-body); font-size: 1rem; }
+body.nav-open { overflow: hidden; }
+
+/* 7. HERO SECTIONS (shared)
+   ========================================================================== */
+.hero {
+  position: relative;
+  min-height: 88vh;
+  display: flex;
+  align-items: flex-end;
+  color: var(--white);
+  overflow: hidden;
+}
+.hero--sub { min-height: 56vh; align-items: center; }
+.hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.hero__media img { width: 100%; height: 100%; object-fit: cover; }
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(19,31,82,0.55) 0%, rgba(19,31,82,0.72) 100%);
+  z-index: 1;
+}
+.hero--55 .hero__overlay { background: rgba(19,31,82,0.55); }
+.hero--50 .hero__overlay { background: rgba(19,31,82,0.5); }
+.hero--60 .hero__overlay { background: rgba(19,31,82,0.6); }
+.hero__content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding-block: var(--space-2xl) var(--space-xl);
+}
+.hero__headline {
+  font-size: 2.5rem;
+  color: var(--white);
+  max-width: 780px;
+}
+.hero--home .hero__headline {
+  font-size: clamp(2.5rem, 8vw, 4.5rem);
+  font-style: italic;
+}
+.hero__sub {
+  margin-top: var(--space-sm);
+  max-width: 560px;
+  font-size: 1.15rem;
+  color: rgba(255,255,255,0.92);
+}
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-lg);
+}
+.hero__scroll {
+  position: absolute;
+  bottom: var(--space-md);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  width: 22px;
+  height: 34px;
+  border: 2px solid rgba(255,255,255,0.7);
+  border-radius: 20px;
+  display: none;
+}
+.hero__scroll::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  width: 4px;
+  height: 8px;
+  background: var(--copper);
+  border-radius: 2px;
+  transform: translateX(-50%);
+  animation: scrollDot 1.8s infinite;
+}
+@keyframes scrollDot {
+  0% { transform: translate(-50%, 0); opacity: 1; }
+  70% { transform: translate(-50%, 10px); opacity: 0; }
+  100% { opacity: 0; }
+}
+
+/* 8. BUTTONS & CTAs
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.75rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.98rem;
+  border: 2px solid transparent;
+  transition: background 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease), transform 0.15s var(--ease);
+  min-height: 44px;
+}
+.btn:active { transform: translateY(1px); }
+.btn--copper { background: var(--copper); color: var(--white); }
+.btn--copper:hover { background: var(--soft-gold); }
+.btn--outline-white { border-color: rgba(255,255,255,0.8); color: var(--white); }
+.btn--outline-white:hover { background: var(--white); color: var(--navy); }
+.btn--outline-navy { border-color: var(--navy); color: var(--navy); }
+.btn--outline-navy:hover { background: var(--navy); color: var(--white); }
+.btn--white { background: var(--white); color: var(--navy); }
+.btn--white:hover { background: var(--sand); }
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--copper);
+  font-weight: 600;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s var(--ease), gap 0.2s var(--ease);
+}
+.text-link:hover { border-color: var(--copper); gap: 0.6rem; }
+.text-link--white { color: var(--white); }
+.text-link--white:hover { border-color: var(--white); }
+
+/* 9. CARDS (ministry, sermon, community)
+   ========================================================================== */
+.card {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.m-card {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  display: block;
+}
+.m-card .media { position: absolute; inset: 0; }
+.m-card__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(19,31,82,0) 35%, rgba(19,31,82,0.88) 100%);
+  transition: background 0.3s var(--ease);
+}
+.m-card:hover .m-card__scrim {
+  background: linear-gradient(180deg, rgba(196,149,90,0.35) 0%, rgba(19,31,82,0.9) 100%);
+}
+.m-card__body {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding: var(--space-md);
+  color: var(--white);
+}
+.m-card__title { color: var(--white); font-size: 1.3rem; margin-bottom: 0.25rem; }
+.m-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--soft-gold);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.25s var(--ease), transform 0.25s var(--ease);
+}
+.m-card:hover .m-card__link, .m-card:focus-visible .m-card__link { opacity: 1; transform: translateY(0); }
+.m-card__badge {
+  position: absolute;
+  top: var(--space-sm);
+  right: var(--space-sm);
+  z-index: 3;
+  background: var(--copper);
+  color: var(--white);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+}
+
+.sermon-card {
+  display: block;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: rgba(255,255,255,0.04);
+}
+.sermon-card__thumb { position: relative; aspect-ratio: 16/9; }
+.sermon-card__thumb .media { position: absolute; inset: 0; }
+.sermon-card__play {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.sermon-card__play svg { width: 52px; height: 52px; filter: drop-shadow(0 2px 8px rgba(0,0,0,0.35)); }
+.sermon-card__title { padding: var(--space-sm) 0.25rem 0; font-size: 1.05rem; color: var(--white); font-family: var(--font-display); }
+.sermon-card__date { padding: 0.2rem 0.25rem 0; font-size: 0.82rem; color: rgba(255,255,255,0.65); }
+
+/* 10. SECTION LAYOUTS (alternating image/text, full-width, grid)
+   ========================================================================== */
+.strip {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+.strip__item {
+  padding: var(--space-md);
+  text-align: center;
+  border-bottom: 1px solid rgba(27,42,107,0.12);
+}
+.strip__item:last-child { border-bottom: none; }
+.strip__icon { color: var(--copper); margin-bottom: var(--space-2xs); }
+.strip__label { font-weight: 600; font-size: 0.95rem; color: var(--navy); text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.78rem; }
+.strip__time { font-family: var(--font-display); font-size: 1.3rem; color: var(--navy); margin-top: 0.2rem; }
+.strip__cta { text-align: center; margin-top: var(--space-lg); }
+
+/* 11. HOME PAGE — SPECIFIC SECTIONS
+   ========================================================================== */
+.founders-band { position: relative; }
+.give-band { text-align: center; }
+.give-band h2 { color: var(--white); }
+.give-band p { max-width: 640px; margin-inline: auto; color: rgba(255,255,255,0.94); }
+.give-band .btn { margin-top: var(--space-md); }
+
+.connect-strip__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+  text-align: center;
+}
+.connect-strip__item h4 { color: var(--white); margin-bottom: 0.4rem; }
+.connect-strip__item p, .connect-strip__item a { color: rgba(255,255,255,0.85); }
+.social-row { display: flex; gap: var(--space-sm); justify-content: center; margin-top: 0.5rem; }
+.social-row a {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.35);
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+.social-row a:hover { background: var(--copper); border-color: var(--copper); }
+.social-row svg { width: 18px; height: 18px; }
+
+/* 12. ABOUT PAGE — SPECIFIC SECTIONS
+   ========================================================================== */
+.centered-acrostic { display: grid; grid-template-columns: 1fr; gap: var(--space-sm); max-width: 760px; margin-inline: auto; }
+.centered-acrostic__row {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-md);
+  align-items: baseline;
+  padding-block: var(--space-xs);
+  border-bottom: 1px solid var(--sand);
+}
+.centered-acrostic__letter {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  color: var(--copper);
+  line-height: 1;
+}
+.centered-acrostic__text { font-weight: 500; color: var(--navy); font-size: 1.15rem; }
+
+.leader-card { text-align: center; }
+.leader-card .media { aspect-ratio: 1/1; border-radius: 50%; overflow: hidden; max-width: 220px; margin-inline: auto; }
+.leader-card__name { margin-top: var(--space-sm); color: var(--navy); font-size: 1.15rem; }
+.leader-card__title { color: var(--copper); font-size: 0.85rem; letter-spacing: 0.04em; text-transform: uppercase; font-weight: 600; margin-top: 0.15rem; }
+.leader-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-lg); margin-top: var(--space-lg); }
+.placeholder-note {
+  border: 1px dashed rgba(27,42,107,0.35);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  color: rgba(44,44,44,0.65);
+  font-size: 0.92rem;
+  text-align: center;
+}
+
+/* 13. MINISTRIES LANDING PAGE
+   ========================================================================== */
+.ministries-grid { grid-template-columns: 1fr; }
+
+/* 14. INDIVIDUAL MINISTRY PAGES (shared template)
+   ========================================================================== */
+.ministry-back { display: inline-flex; padding-block: var(--space-md); }
+.ministry-youth-accent { --copper: #C4955A; }
+
+/* 15. OUR COMMUNITY PAGE
+   ========================================================================== */
+.partner-card {
+  display: grid;
+  gap: var(--space-md);
+}
+
+/* 16. SERMONS PAGE & YOUTUBE EMBED STYLES
+   ========================================================================== */
+.video-frame {
+  position: relative;
+  aspect-ratio: 16/9;
+  background: var(--navy-deep);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.video-frame__facade {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  border: none; padding: 0; width: 100%;
+}
+.video-frame__facade .media { position: absolute; inset: 0; }
+.video-frame__facade svg { position: relative; z-index: 2; width: 64px; height: 64px; }
+.video-frame iframe { width: 100%; height: 100%; border: 0; position: absolute; inset: 0; }
+.sermon-grid { grid-template-columns: 1fr; }
+
+/* 17. GIVE PAGE
+   ========================================================================== */
+.give-steps {
+  background: var(--sand);
+  border: 1px solid rgba(27,42,107,0.15);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+}
+.give-steps__list { counter-reset: step; margin-top: var(--space-md); }
+.give-steps__list li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-sm);
+  align-items: start;
+  padding-block: var(--space-xs);
+  font-weight: 500;
+  color: var(--navy);
+}
+.give-steps__list li::before {
+  content: counter(step);
+  background: var(--navy);
+  color: var(--white);
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.85rem; font-weight: 700;
+  flex-shrink: 0;
+}
+.give-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-lg);
+  margin-top: var(--space-md);
+  padding-top: var(--space-md);
+  border-top: 1px solid rgba(27,42,107,0.15);
+}
+.give-details__item .label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--copper); font-weight: 600; }
+.give-details__item .value { font-family: var(--font-display); font-size: 1.4rem; color: var(--navy); }
+.supports-grid { grid-template-columns: 1fr; text-align: center; }
+.supports-grid__icon { color: var(--copper); margin-bottom: var(--space-sm); }
+
+/* 18. CONNECT PAGE & MAP EMBED
+   ========================================================================== */
+.map-embed { position: relative; aspect-ratio: 4/3; border-radius: var(--radius-md); overflow: hidden; }
+.map-embed iframe { width: 100%; height: 100%; border: 0; }
+.find-us-details { margin-top: var(--space-md); }
+.find-us-details dt { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--copper); font-weight: 600; margin-top: var(--space-sm); }
+.find-us-details dd { margin: 0.2rem 0 0; font-size: 1.05rem; color: var(--charcoal); }
+
+/* 19. FOOTER
+   ========================================================================== */
+.site-footer { background: var(--navy); color: var(--white); }
+.footer__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-xl);
+  padding-block: var(--space-2xl) var(--space-lg);
+}
+.footer__col h4 { color: var(--white); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; font-family: var(--font-body); margin-bottom: var(--space-sm); }
+.footer__about p { color: rgba(255,255,255,0.75); font-size: 0.95rem; margin-top: var(--space-sm); }
+.footer__links li { margin-bottom: 0.6rem; }
+.footer__links a { color: rgba(255,255,255,0.8); font-size: 0.95rem; transition: color 0.2s var(--ease); }
+.footer__links a:hover { color: var(--copper); }
+.footer__times { display: grid; gap: 0.5rem; font-size: 0.92rem; }
+.footer__times div { display: flex; justify-content: space-between; gap: var(--space-sm); }
+.footer__times span { color: rgba(255,255,255,0.7); }
+.footer__times strong { color: var(--white); font-weight: 600; }
+.footer__contact { margin-top: var(--space-sm); }
+.footer__contact a { color: var(--soft-gold); }
+.footer__bottom {
+  border-top: 1px solid rgba(255,255,255,0.15);
+  padding-block: var(--space-md);
+  text-align: center;
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.6);
+}
+
+/* 20. FORMS (contact, newsletter)
+   ========================================================================== */
+.form-field { margin-bottom: var(--space-md); }
+.form-field label { display: block; font-weight: 600; font-size: 0.9rem; color: var(--navy); margin-bottom: 0.4rem; }
+.form-field input, .form-field textarea {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: 1px solid rgba(27,42,107,0.25);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  color: var(--charcoal);
+  transition: border-color 0.2s var(--ease);
+}
+.form-field input:focus, .form-field textarea:focus { border-color: var(--copper); }
+.form-field textarea { min-height: 140px; resize: vertical; }
+.form-status {
+  margin-top: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-sm);
+  background: var(--sand);
+  color: var(--navy);
+  font-weight: 500;
+  display: none;
+}
+.form-status.is-visible { display: block; }
+.newsletter-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  max-width: 480px;
+  margin-inline: auto;
+}
+.newsletter-form__row { display: flex; flex-direction: column; gap: var(--space-sm); }
+.newsletter-form input[type="email"] {
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-sm);
+  border: none;
+  flex: 1;
+  min-height: 44px;
+}
+@media (min-width: 560px) {
+  .newsletter-form__row { flex-direction: row; }
+}
+
+/* 21. COMING SOON BADGE & STATES
+   ========================================================================== */
+.coming-soon-badge {
+  display: inline-block;
+  background: var(--copper);
+  color: var(--white);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.5rem 1.2rem;
+  border-radius: 999px;
+  margin-top: var(--space-md);
+  animation: pulseBadge 2.6s infinite;
+}
+@keyframes pulseBadge {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(196,149,90,0.45); }
+  50% { box-shadow: 0 0 0 8px rgba(196,149,90,0); }
+}
+
+/* 22. ANIMATIONS & TRANSITIONS
+   ========================================================================== */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); }
+.reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+/* MEDIA / IMAGE FALLBACK SYSTEM
+   Every image container gets a sand background + faint monogram watermark.
+   If the real photograph file is missing, the <img> fails to load, JS/onerror
+   hides it, and the watermark shows through — never a broken image icon.
+   ========================================================================== */
+.media {
+  position: relative;
+  background-color: var(--sand);
+  overflow: hidden;
+}
+.media::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='54' fill='none' stroke='%231B2A6B' stroke-width='2'/%3E%3Cpath d='M20 78 Q60 58 100 78' fill='none' stroke='%231B2A6B' stroke-width='2'/%3E%3Ctext x='60' y='68' font-family=serif font-style='italic' font-size='30' fill='%231B2A6B' text-anchor='middle'%3EDCI%3C/text%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 34%;
+  opacity: 0.15;
+  pointer-events: none;
+}
+.media img { width: 100%; height: 100%; object-fit: cover; position: relative; z-index: 1; }
+.media img.is-broken { display: none; }
+
+/* Brand mark (inline SVG monogram, used in navbar/footer — no external logo file needed) */
+.logo-mark circle { fill: var(--navy); }
+
+/* Full-bleed figure resets */
+figure.media { margin: 0; }
+
+/* Icon buttons row for hero secondary actions on small screens */
+.hero__actions .btn { flex: 1 1 auto; }
+
+/* 23. MEDIA QUERIES — TABLET (768px)
+   ========================================================================== */
+@media (min-width: 768px) {
+  .container { padding-inline: var(--space-lg); }
+  h1 { font-size: 3rem; }
+  h2 { font-size: 2.35rem; }
+  .navbar__links { display: flex; }
+  .navbar__cta { display: block; }
+  .hamburger { display: none; }
+  .hero__scroll { display: block; }
+  .split { grid-template-columns: 1fr 1fr; }
+  .split--reverse .split__media { order: 0; }
+  .grid--2 { grid-template-columns: 1fr 1fr; }
+  .grid--3 { grid-template-columns: repeat(3, 1fr); }
+  .strip { grid-template-columns: repeat(5, 1fr); }
+  .strip__item { border-bottom: none; border-right: 1px solid rgba(27,42,107,0.12); }
+  .strip__item:last-child { border-right: none; }
+  .connect-strip__grid { grid-template-columns: repeat(3, 1fr); }
+  .ministries-grid { grid-template-columns: repeat(2, 1fr); }
+  .sermon-grid { grid-template-columns: repeat(2, 1fr); }
+  .leader-grid { grid-template-columns: repeat(3, 1fr); }
+  .supports-grid { grid-template-columns: repeat(3, 1fr); }
+  .footer__grid { grid-template-columns: 1.3fr 1fr 1fr; }
+  .give-details { flex-wrap: nowrap; }
+}
+
+/* 24. MEDIA QUERIES — DESKTOP (1024px)
+   ========================================================================== */
+@media (min-width: 1024px) {
+  .hero__headline { font-size: 3.4rem; }
+  .ministries-grid { grid-template-columns: repeat(3, 1fr); }
+  .sermon-grid { grid-template-columns: repeat(3, 1fr); }
+  .section { padding-block: var(--space-3xl); }
+}
+
+/* 25. MEDIA QUERIES — LARGE DESKTOP (1280px)
+   ========================================================================== */
+@media (min-width: 1280px) {
+  .container { padding-inline: var(--space-xl); }
+}
